@@ -1,5 +1,9 @@
 # HomeLab
 
+> **Spec-driven:** [`SPEC.md`](SPEC.md) is the source of truth — numbered
+> requirements (`REQ-*`), acceptance criteria, gates, and a decision log.
+> This README is the status summary; if the two disagree, `SPEC.md` wins.
+
 A staged homelab built following BeboSec's
 [*Why I Tell Everyone to Build a Homelab*](https://www.youtube.com/watch?v=Of6RrAalwlU):
 start with what you already have, move to an always-on node, and own the
@@ -29,6 +33,8 @@ rack-buying spree.
 | `JellyFish-Verified.pcapng` | 4,632 packets, 371 s, captured 2026-12-24 on `bridge100` (192.168.64.1 → 192.168.64.3). Jellyfin traffic on TCP/8096 (`/System/Info`, `/UserViews`, `/Branding/Configuration`, …). SHA-256: `e39639a39889eb338519008265f8efec832752cc054e68e0ce5436f64dc6d8df`. May contain device IDs/tokens — never commit. |
 
 ## Phased plan
+
+(Requirements and acceptance criteria: [`SPEC.md`](SPEC.md) — phases below are the summary.)
 
 ### Phase 1 — Day-Zero Linux VM on the M1 ✅ in progress
 
@@ -94,8 +100,10 @@ Trigger: multiple nodes/IoT devices needing real east-west containment.
   secrets/keys. Enforced by `.gitignore`; double-check before every `git add`.
 - Packet captures routinely leak tokens, device IDs, and internal hostnames —
   treat `*.pcapng` as sensitive even when it looks boring.
-- Prefer small, descriptive commits per lab change (e.g. `phase1: utm vm sizing`).
-  They double as the change log / rollback notes required by Phase 4.
+- Prefer small, descriptive commits per lab change, citing requirement IDs
+  (e.g. `phase1: utm vm sizing (REQ-P1-02)`). They double as the change log /
+  rollback notes required by Phase 4 / `REQ-P4-01`.
+- Spec changes land before implementation changes (see `SPEC.md` §9).
 
 ## Next action
 
