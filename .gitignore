@@ -1,0 +1,32 @@
+# Installer images — multi-GB, re-downloadable (SHA-256 recorded in README)
+*.iso
+*.img
+*.dmg
+
+# Packet captures — may contain tokens, device IDs, internal hostnames
+*.pcap
+*.pcapng
+*.cap
+
+# VM / hypervisor artifacts
+*.utm/
+*.qcow2
+*.vmdk
+*.vdi
+*.raw
+*.nvram
+
+# Secrets — never commit credentials or keys
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+*.kdbx
+
+# macOS / editors
+.DS_Store
+*.swp
+.idea/
+.vscode/
